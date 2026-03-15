@@ -1,0 +1,44 @@
+{
+  "name": "renamex",
+  "version": "1.0.0",
+  "description": "批量文件重命名软件",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.renamex.app",
+    "productName": "RenameX",
+    "win": {
+      "target": ["nsis"],
+      "asar": true,
+      "compression": "maximum",
+      "icon": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": true
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [],
+    "electronVersion": "20.0.0",
+    "afterPack": "scripts/afterPack.js"
+  },
+  "devDependencies": {
+    "electron": "^20.0.0",
+    "electron-builder": "^23.0.0"
+  }
+}
